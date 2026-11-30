@@ -35,8 +35,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=Montserrat:wght@300..600&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=6b0f96b721">
-<link rel="preload" as="image" href="assets/img/shoot/circles-open.webp" imagesrcset="assets/img/shoot/circles-open-800.webp 800w, assets/img/shoot/circles-open.webp 1600w" imagesizes="(min-width: 900px) 34vw, 100vw" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/style.css?v=22f1e44976">
+<link rel="preload" as="image" href="assets/img/shoot/gold-seated.webp" imagesrcset="assets/img/shoot/gold-seated-800.webp 800w, assets/img/shoot/gold-seated.webp 1024w" imagesizes="(min-width: 1452px) 628px, (min-width: 900px) 43.2vw, 100vw" fetchpriority="high">
 </head>
 <body class="page-home">
 <a class="skip" href="#main">Skip to content</a>
@@ -79,10 +79,8 @@
 <main id="main">
   <h1 class="sr-only">ADA BEKE: free-size fashion, made in Nigeria</h1>
   <section class="hero" aria-label="New collection">
-    <div class="hero__slides" data-slides aria-roledescription="carousel" aria-label="New collection">
-      <figure class="slide is-active"><img src="assets/img/shoot/circles-open.webp" srcset="assets/img/shoot/circles-open-800.webp 800w, assets/img/shoot/circles-open.webp 1600w" sizes="(min-width: 900px) 34vw, 100vw" alt="Model with arms outstretched in a white boubou with large orange circle prints" width="1600" height="2000" decoding="async" fetchpriority="high"></figure>
-      <figure class="slide"><img data-src="assets/img/shoot/abira-duo.webp" data-srcset="assets/img/shoot/abira-duo-800.webp 800w, assets/img/shoot/abira-duo.webp 1600w" sizes="(min-width: 900px) 34vw, 100vw" alt="Two models in the rust and cobalt Abira hoodie set" width="1600" height="2000" decoding="async"></figure>
-      <figure class="slide"><img data-src="assets/img/shoot/check-doors.webp" data-srcset="assets/img/shoot/check-doors-800.webp 800w, assets/img/shoot/check-doors.webp 1600w" sizes="(min-width: 900px) 34vw, 100vw" alt="Model in a navy, red and orange checked boubou at arched black doors" width="1600" height="2000" decoding="async"></figure>
+    <div class="hero__slides">
+      <figure class="slide is-active"><img class="slide__bg" src="assets/img/shoot/gold-seated-blur.webp" alt="" aria-hidden="true" width="40" height="50" loading="lazy"><img src="assets/img/shoot/gold-seated.webp" srcset="assets/img/shoot/gold-seated-800.webp 800w, assets/img/shoot/gold-seated.webp 1024w" sizes="(min-width: 1452px) 628px, (min-width: 900px) 43.2vw, 100vw" alt="Model seated in a sheer black shirt and gold pleated wide-leg trousers" width="1024" height="1280" decoding="async" fetchpriority="high"></figure>
     </div>
   </section>
 
@@ -104,19 +102,11 @@
   </section>
 
   <section class="section feature" aria-label="Lookbook">
-    <picture>
-      <source media="(min-width: 700px)" srcset="assets/img/shoot/duo-doors-wide-1600.webp 1600w, assets/img/shoot/duo-doors-wide.webp 2400w" sizes="min(100vw, 1210px)">
-      <img src="assets/img/shoot/duo-doors.webp" srcset="assets/img/shoot/duo-doors-800.webp 800w, assets/img/shoot/duo-doors.webp 1600w" sizes="100vw" alt="Two models at arched black doors, in the circle-print and checked boubous" loading="lazy" decoding="async" width="1600" height="2000">
-    </picture>
-  </section>
-
-  <section class="section banner-sec" aria-labelledby="banner-title">
-    <div class="photo-banner">
-      <img src="assets/img/shoot/check-vine-wide-1600.webp" srcset="assets/img/shoot/check-vine-wide-1600.webp 1600w, assets/img/shoot/check-vine-wide.webp 2400w" sizes="100vw" alt="Model in a navy, red and orange checked boubou among hanging plants" loading="lazy" decoding="async" width="2400" height="1350">
-      <div class="photo-banner__text">
-        <h2 class="photo-banner__title" id="banner-title">The new chapter</h2>
-        <a class="pill pill--light" href="shop.html"><span class="pill__text">Shop the collection</span><span class="pill__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-      </div>
+    <div class="hero__slides" data-slides aria-roledescription="carousel" aria-label="Lookbook">
+      <figure class="slide is-active"><img class="slide__bg" src="assets/img/shoot/circles-open-blur.webp" alt="" aria-hidden="true" width="40" height="50" loading="lazy"><img src="assets/img/shoot/circles-open.webp" srcset="assets/img/shoot/circles-open-800.webp 800w, assets/img/shoot/circles-open.webp 1600w" sizes="(min-width: 1452px) 628px, (min-width: 900px) 43.2vw, 100vw" alt="Model with arms outstretched in a white boubou with large orange circle prints" width="1600" height="2000" decoding="async" loading="lazy"></figure>
+      <figure class="slide"><img class="slide__bg" src="assets/img/shoot/abira-duo-blur.webp" alt="" aria-hidden="true" width="40" height="50" loading="lazy"><img data-src="assets/img/shoot/abira-duo.webp" data-srcset="assets/img/shoot/abira-duo-800.webp 800w, assets/img/shoot/abira-duo.webp 1600w" sizes="(min-width: 1452px) 628px, (min-width: 900px) 43.2vw, 100vw" alt="Two models in the rust and cobalt Abira hoodie set" width="1600" height="2000" decoding="async"></figure>
+      <figure class="slide"><img class="slide__bg" src="assets/img/shoot/check-doors-blur.webp" alt="" aria-hidden="true" width="40" height="50" loading="lazy"><img data-src="assets/img/shoot/check-doors.webp" data-srcset="assets/img/shoot/check-doors-800.webp 800w, assets/img/shoot/check-doors.webp 1600w" sizes="(min-width: 1452px) 628px, (min-width: 900px) 43.2vw, 100vw" alt="Model in a navy, red and orange checked boubou at arched black doors" width="1600" height="2000" decoding="async"></figure>
+      <figure class="slide"><img class="slide__bg" src="assets/img/shoot/gold-pleats-blur.webp" alt="" aria-hidden="true" width="40" height="50" loading="lazy"><img data-src="assets/img/shoot/gold-pleats.webp" data-srcset="assets/img/shoot/gold-pleats-800.webp 800w, assets/img/shoot/gold-pleats.webp 1600w" sizes="(min-width: 1452px) 628px, (min-width: 900px) 43.2vw, 100vw" alt="Model standing in a sheer black shirt and gold pleated wide-leg trousers" width="1600" height="2000" decoding="async"></figure>
     </div>
   </section>
 
@@ -152,15 +142,6 @@
         </div>
         <p class="small">Tag @byadabeke on Instagram for a chance to be featured on our page. By tagging us, you let us share your photo on our website and social media.</p>
       </div>
-      <div class="collage-wrap" aria-hidden="true">
-        <div class="collage">
-          <img class="img1" src="assets/img/shoot/circles-lean-800.webp" alt="" loading="lazy" decoding="async" width="800" height="1000">
-          <img class="img2" src="assets/img/shoot/gold-pleats-800.webp" alt="" loading="lazy" decoding="async" width="800" height="1000">
-          <img class="img3" src="assets/img/shoot/abira-turn-800.webp" alt="" loading="lazy" decoding="async" width="800" height="1000">
-          <img class="img4" src="assets/img/shoot/circles-side-800.webp" alt="" loading="lazy" decoding="async" width="800" height="1000">
-          <img class="img5" src="assets/img/shoot/circles-back-800.webp" alt="" loading="lazy" decoding="async" width="800" height="1000">
-        </div>
-      </div>
     </div>
   </section>
 
@@ -190,9 +171,7 @@
         <ul>
           <li><a href="about.html">About us</a></li>
           <li><a href="contact.html">Contact us</a></li>
-          <li><a href="contact.html#order">How to order</a></li>
-          <li><a href="contact.html#size">Size guide</a></li>
-          <li><a href="contact.html#faq">Questions</a></li>
+          <li><a href="about.html#faq">Questions</a></li>
         </ul>
       </div>
       <div class="footer__col footer__early">
@@ -212,6 +191,6 @@
   </div>
 </footer>
 <script src="assets/js/products.js?v=de5b868d52"></script>
-<script src="assets/js/main.js?v=2f9671a5ac"></script>
+<script src="assets/js/main.js?v=ad904c4e95"></script>
 </body>
 </html>

@@ -76,7 +76,7 @@
      0. Skeleton loading: photos shimmer until they arrive, then settle in
      ====================================================================== */
   function watchImg(img) {
-    if (img.__skel || !img.getAttribute("src") || img.closest(".collage")) return; // the collage photos float instead
+    if (img.__skel || !img.getAttribute("src") || img.classList.contains("slide__bg")) return; // slides get a src later
     img.__skel = true;
     if (img.complete && img.naturalWidth) return;      // already here: no placeholder
     img.classList.add("skel");

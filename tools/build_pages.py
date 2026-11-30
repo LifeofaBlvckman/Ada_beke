@@ -133,9 +133,8 @@ def crumbs_ld(name, path):
 # --------------------------------------------------------------------------
 def head(title, desc, page, path, og_image, og_alt, graph=None, robots="index, follow, max-image-preview:large"):
     url = SITE + path
-    first = HERO_PHOTOS[0][0]
-    preload = (f'<link rel="preload" as="image" href="assets/img/shoot/{first}.webp" '
-               f'imagesrcset="{shoot_set("shoot/" + first)}" imagesizes="{HERO_SIZES}" fetchpriority="high">\n'
+    preload = (f'<link rel="preload" as="image" href="assets/img/shoot/{TOP_PHOTO[0]}.webp" '
+               f'imagesrcset="{top_set()}" imagesizes="{HERO_SIZES}" fetchpriority="high">\n'
                if page == "home" else "")
     data = ld({"@context": "https://schema.org", "@graph": graph}) if graph else ""
     return f"""<!doctype html>
@@ -249,9 +248,7 @@ FOOTER = f"""<footer class="site-footer">
         <ul>
           <li><a href="about.html">About us</a></li>
           <li><a href="contact.html">Contact us</a></li>
-          <li><a href="contact.html#order">How to order</a></li>
-          <li><a href="contact.html#size">Size guide</a></li>
-          <li><a href="contact.html#faq">Questions</a></li>
+          <li><a href="about.html#faq">Questions</a></li>
         </ul>
       </div>
       <div class="footer__col footer__early">
@@ -284,12 +281,23 @@ SCRIPTS = f"""<script src="assets/js/products.js?v={V_PRODUCTS}"></script>
 # Home: three shoot photos with their own backgrounds. Phones show one at a time
 # (they change on their own, swipe or tap a dot); laptops show all three side by side.
 # The words sit under the photos, never on the clothes.
+# The seated photo opens the page on its own.
+TOP_PHOTO = ("gold-seated", "Model seated in a sheer black shirt and gold pleated wide-leg trousers", 1024, 1280)
+# Further down, these change one at a time (Moye-style banner on laptops).
 HERO_PHOTOS = [
     ("circles-open", "Model with arms outstretched in a white boubou with large orange circle prints"),
     ("abira-duo", "Two models in the rust and cobalt Abira hoodie set"),
     ("check-doors", "Model in a navy, red and orange checked boubou at arched black doors"),
+    ("gold-pleats", "Model standing in a sheer black shirt and gold pleated wide-leg trousers"),
 ]
-HERO_SIZES = "(min-width: 900px) 34vw, 100vw"
+# Laptops show the whole photo (4:5) in a banner up to 784px tall, with a soft
+# blurred copy of the same photo filling the sides.
+HERO_SIZES = "(min-width: 1452px) 628px, (min-width: 900px) 43.2vw, 100vw"
+
+
+def blur_img(n):
+    """Tiny copy of the photo, blurred by CSS to fill the banner's sides on laptops."""
+    return f'<img class="slide__bg" src="assets/img/shoot/{n}-blur.webp" alt="" aria-hidden="true" width="40" height="50" loading="lazy">'
 
 
 def shoot_set(n):
@@ -302,14 +310,20 @@ def shoot_img(n, alt, sizes, attrs=""):
             f'sizes="{sizes}" alt="{alt}" loading="lazy" decoding="async" width="1600" height="2000">')
 
 
+def top_set():
+    n, _, w, _ = TOP_PHOTO
+    return f"assets/img/shoot/{n}-800.webp 800w, assets/img/shoot/{n}.webp {w}w"
+
+
 def slides_html():
-    """Only the first photo loads with the page on phones; laptops load all three."""
+    """The photo loop further down the page: the first loads when it comes into
+    view, the slideshow fetches the next one as it goes."""
     figs = []
     for k, (n, alt) in enumerate(HERO_PHOTOS):
         pre = "data-" if k else ""
-        extra = ' fetchpriority="high"' if not k else ""
+        extra = ' loading="lazy"' if not k else ""
         figs.append(
-            f'      <figure class="slide{"" if k else " is-active"}">'
+            f'      <figure class="slide{"" if k else " is-active"}">{blur_img(n)}'
             f'<img {pre}src="assets/img/shoot/{n}.webp" {pre}srcset="{shoot_set("shoot/" + n)}" '
             f'sizes="{HERO_SIZES}" alt="{alt}" width="1600" height="2000" decoding="async"{extra}></figure>')
     return "\n".join(figs)
@@ -330,8 +344,8 @@ home = head(
 <main id="main">
   <h1 class="sr-only">ADA BEKE: free-size fashion, made in Nigeria</h1>
   <section class="hero" aria-label="New collection">
-    <div class="hero__slides" data-slides aria-roledescription="carousel" aria-label="New collection">
-{slides_html()}
+    <div class="hero__slides">
+      <figure class="slide is-active">{blur_img(TOP_PHOTO[0])}<img src="assets/img/shoot/{TOP_PHOTO[0]}.webp" srcset="{top_set()}" sizes="{HERO_SIZES}" alt="{TOP_PHOTO[1]}" width="{TOP_PHOTO[2]}" height="{TOP_PHOTO[3]}" decoding="async" fetchpriority="high"></figure>
     </div>
   </section>
 
@@ -353,19 +367,8 @@ home = head(
   </section>
 
   <section class="section feature" aria-label="Lookbook">
-    <picture>
-      <source media="(min-width: 700px)" srcset="assets/img/shoot/duo-doors-wide-1600.webp 1600w, assets/img/shoot/duo-doors-wide.webp 2400w" sizes="min(100vw, 1210px)">
-      <img src="assets/img/shoot/duo-doors.webp" srcset="{shoot_set("shoot/duo-doors")}" sizes="100vw" alt="Two models at arched black doors, in the circle-print and checked boubous" loading="lazy" decoding="async" width="1600" height="2000">
-    </picture>
-  </section>
-
-  <section class="section banner-sec" aria-labelledby="banner-title">
-    <div class="photo-banner">
-      <img src="assets/img/shoot/check-vine-wide-1600.webp" srcset="assets/img/shoot/check-vine-wide-1600.webp 1600w, assets/img/shoot/check-vine-wide.webp 2400w" sizes="100vw" alt="Model in a navy, red and orange checked boubou among hanging plants" loading="lazy" decoding="async" width="2400" height="1350">
-      <div class="photo-banner__text">
-        <h2 class="photo-banner__title" id="banner-title">The new chapter</h2>
-        {pill("Shop the collection", "shop.html", "light")}
-      </div>
+    <div class="hero__slides" data-slides aria-roledescription="carousel" aria-label="Lookbook">
+{slides_html()}
     </div>
   </section>
 
@@ -400,15 +403,6 @@ home = head(
           {pill("WhatsApp", WA, "", "wa", ' target="_blank" rel="noopener"')}
         </div>
         <p class="small">Tag @byadabeke on Instagram for a chance to be featured on our page. By tagging us, you let us share your photo on our website and social media.</p>
-      </div>
-      <div class="collage-wrap" aria-hidden="true">
-        <div class="collage">
-          <img class="img1" src="assets/img/shoot/circles-lean-800.webp" alt="" loading="lazy" decoding="async" width="800" height="1000">
-          <img class="img2" src="assets/img/shoot/gold-pleats-800.webp" alt="" loading="lazy" decoding="async" width="800" height="1000">
-          <img class="img3" src="assets/img/shoot/abira-turn-800.webp" alt="" loading="lazy" decoding="async" width="800" height="1000">
-          <img class="img4" src="assets/img/shoot/circles-side-800.webp" alt="" loading="lazy" decoding="async" width="800" height="1000">
-          <img class="img5" src="assets/img/shoot/circles-back-800.webp" alt="" loading="lazy" decoding="async" width="800" height="1000">
-        </div>
       </div>
     </div>
   </section>
@@ -462,6 +456,32 @@ shop = head(
 </main>
 """ + FOOTER + SCRIPTS
 
+FAQ = [
+    ("What does free size mean?",
+     "Each piece is cut wide and flowing rather than to a fixed dress size, so one size is designed to fit a wide range of bodies. If you&rsquo;re unsure about length, message us on WhatsApp with your height and we&rsquo;ll tell you how a piece will sit.",
+     "Each piece is cut wide and flowing rather than to a fixed dress size, so one size is designed to fit a wide range of bodies. If you're unsure about length, message us on WhatsApp with your height and we'll tell you how a piece will sit."),
+    ("Do you deliver outside Nigeria?",
+     "Yes, we deliver worldwide via DHL. Send us your city and country with your order and we&rsquo;ll confirm delivery for you.",
+     "Yes, we deliver worldwide via DHL. Send us your city and country with your order and we'll confirm delivery for you."),
+    ("How do I order and pay?",
+     "<span data-pay=\"whatsapp\">Add pieces to your bag and choose &ldquo;Checkout on WhatsApp&rdquo;, or message us directly. We confirm your total and how to pay with you on WhatsApp.</span>"
+     "<span data-pay=\"online\">Add pieces to your bag and choose Checkout to pay securely online through Paystack, by card, bank transfer or USSD. Prefer to chat? Choose WhatsApp instead and we&rsquo;ll confirm your total there.</span>",
+     "Add pieces to your bag and choose Checkout on WhatsApp, or message us directly. We confirm your total and how to pay with you on WhatsApp."),
+    ("What comes with each piece?",
+     "Every listing says what&rsquo;s included. For example, the Omalicha set is sold with the scarf only, and the Wifey boubou is sold with the co-ord set.",
+     "Every listing says what's included. For example, the Omalicha set is sold with the scarf only, and the Wifey boubou is sold with the co-ord set."),
+    ("Is the Abira hoodie set available?",
+     "Yes. The Abira hoodie boubou &amp; pants set (&#8358;50,000) is restocked and available for immediate delivery.",
+     "Yes. The Abira hoodie boubou & pants set (₦50,000) is restocked and available for immediate delivery."),
+    ("When is the next drop?",
+     f"Something soft is on the way. Follow <a href=\"{IG}\" target=\"_blank\" rel=\"noopener\">@byadabeke</a> or message us on WhatsApp and we&rsquo;ll tell you the moment it drops.",
+     "Something soft is on the way. Follow @byadabeke on Instagram or message us on WhatsApp and we'll tell you the moment it drops."),
+]
+faq_html = "\n".join(
+    f'          <details>\n            <summary>{q}<span class="plus" aria-hidden="true"></span></summary>\n'
+    f'            <div class="answer"><p>{a}</p></div>\n          </details>' for q, a, _ in FAQ)
+
+
 # --------------------------------------------------------------------------
 # ABOUT
 # --------------------------------------------------------------------------
@@ -472,7 +492,10 @@ about = head(
     graph=[ORG,
            {"@type": "AboutPage", "@id": SITE + "/about.html#page", "url": SITE + "/about.html",
             "name": "Our story", "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": ORG_ID}},
-           crumbs_ld("Our story", "/about.html")],
+           crumbs_ld("Our story", "/about.html"),
+           {"@type": "FAQPage", "@id": SITE + "/about.html#faq",
+            "mainEntity": [{"@type": "Question", "name": q,
+                            "acceptedAnswer": {"@type": "Answer", "text": plain}} for q, _, plain in FAQ]}],
 ) + header("about") + f"""
 <main id="main">
   <section class="photo-hero" aria-labelledby="about-title">
@@ -552,6 +575,15 @@ about = head(
     </div></div>
   </section>
 
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-wrap">
+      <h2 class="heading" id="faq-title">Questions</h2>
+      <div class="faq">
+{faq_html}
+      </div>
+    </div>
+  </section>
+
   <section class="section about-cta" aria-labelledby="about-cta">
     <div class="wrap about-cta__inner">
       <h2 class="sec-title" id="about-cta">Find your feel good piece</h2>
@@ -564,31 +596,6 @@ about = head(
 # --------------------------------------------------------------------------
 # CONTACT
 # --------------------------------------------------------------------------
-FAQ = [
-    ("What does free size mean?",
-     "Each piece is cut wide and flowing rather than to a fixed dress size, so one size is designed to fit a wide range of bodies. If you&rsquo;re unsure about length, see the <a href=\"#size\">size guide</a> or message us.",
-     "Each piece is cut wide and flowing rather than to a fixed dress size, so one size is designed to fit a wide range of bodies. If you're unsure about length, message us and we'll help."),
-    ("Do you deliver outside Nigeria?",
-     "Yes, we deliver worldwide via DHL. Send us your city and country with your order and we&rsquo;ll confirm delivery for you.",
-     "Yes, we deliver worldwide via DHL. Send us your city and country with your order and we'll confirm delivery for you."),
-    ("How do I order and pay?",
-     "<span data-pay=\"whatsapp\">Add pieces to your bag and choose &ldquo;Checkout on WhatsApp&rdquo;, or message us directly. We confirm your total and how to pay with you on WhatsApp.</span>"
-     "<span data-pay=\"online\">Add pieces to your bag and choose Checkout to pay securely online through Paystack, by card, bank transfer or USSD. Prefer to chat? Choose WhatsApp instead and we&rsquo;ll confirm your total there.</span>",
-     "Add pieces to your bag and choose Checkout on WhatsApp, or message us directly. We confirm your total and how to pay with you on WhatsApp."),
-    ("What comes with each piece?",
-     "Every listing says what&rsquo;s included. For example, the Omalicha set is sold with the scarf only, and the Wifey boubou is sold with the co-ord set.",
-     "Every listing says what's included. For example, the Omalicha set is sold with the scarf only, and the Wifey boubou is sold with the co-ord set."),
-    ("Is the Abira hoodie set available?",
-     "Yes. The Abira hoodie boubou &amp; pants set (&#8358;50,000) is restocked and available for immediate delivery.",
-     "Yes. The Abira hoodie boubou & pants set (₦50,000) is restocked and available for immediate delivery."),
-    ("When is the next drop?",
-     f"Something soft is on the way. Follow <a href=\"{IG}\" target=\"_blank\" rel=\"noopener\">@byadabeke</a> or message us on WhatsApp and we&rsquo;ll tell you the moment it drops.",
-     "Something soft is on the way. Follow @byadabeke on Instagram or message us on WhatsApp and we'll tell you the moment it drops."),
-]
-faq_html = "\n".join(
-    f'          <details>\n            <summary>{q}<span class="plus" aria-hidden="true"></span></summary>\n'
-    f'            <div class="answer"><p>{a}</p></div>\n          </details>' for q, a, _ in FAQ)
-
 contact = head(
     "Contact & ordering — ADA BEKE",
     "Order ADA BEKE on WhatsApp, ask about fit, or find us on Instagram. Free-size pieces, delivered worldwide via DHL.",
@@ -596,30 +603,13 @@ contact = head(
     graph=[ORG,
            {"@type": "ContactPage", "@id": SITE + "/contact.html#page", "url": SITE + "/contact.html",
             "name": "Contact & ordering", "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": ORG_ID}},
-           crumbs_ld("Contact", "/contact.html"),
-           {"@type": "FAQPage", "@id": SITE + "/contact.html#faq",
-            "mainEntity": [{"@type": "Question", "name": q,
-                            "acceptedAnswer": {"@type": "Answer", "text": plain}} for q, _, plain in FAQ]}],
+           crumbs_ld("Contact", "/contact.html")],
 ) + header("contact") + f"""
 <main id="main">
 {band("Contact us", "contact-title")}  <section class="intro">
     <div class="wrap intro__inner">
       <p class="hero__desc">Orders, questions about fit, or help choosing a piece: send us a message on WhatsApp and we&rsquo;ll take it from there.</p>
       {pill("Message us on WhatsApp", WA, "", "wa", ' target="_blank" rel="noopener"')}
-    </div>
-  </section>
-
-  <section class="section" id="order" aria-labelledby="order-title">
-    <div class="wrap">
-      <div class="edit__head">
-        <h2 class="heading" id="order-title">How to order</h2>
-      </div>
-      <ol class="steps">
-        <li class="step"><h3>Choose your piece</h3><p>Browse the collection and add what you love to your bag.</p></li>
-        <li class="step"><h3><span data-pay="whatsapp">Send it on WhatsApp</span><span data-pay="online">Check out your way</span></h3><p><span data-pay="whatsapp">Checkout opens WhatsApp with your order already written out.</span><span data-pay="online">Pay securely online by card, bank transfer or USSD, or send your order to us on WhatsApp.</span></p></li>
-        <li class="step"><h3>Confirm the details</h3><p><span data-pay="whatsapp">We confirm your total, payment and delivery with you directly.</span><span data-pay="online">We message you on WhatsApp to confirm your delivery.</span></p></li>
-        <li class="step"><h3>We deliver worldwide</h3><p>Your piece is on its way to you via DHL, wherever you are.</p></li>
-      </ol>
     </div>
   </section>
 
@@ -641,10 +631,6 @@ contact = head(
             </div>
           </div>
           <div class="field">
-            <label for="c-piece">Piece you&rsquo;re interested in</label>
-            <select id="c-piece" name="piece" data-piece-options><option value="">Choose a piece (optional)</option></select>
-          </div>
-          <div class="field">
             <label for="c-msg">Message</label>
             <textarea id="c-msg" name="message" rows="4" placeholder="Your height and usual size help us advise on fit."></textarea>
           </div>
@@ -662,50 +648,13 @@ contact = head(
           <div class="lottie" data-lottie aria-hidden="true"></div>
           <div style="display:grid;gap:12px">
             <h3>Torn between two? We&rsquo;ll help.</h3>
-            <p>Pick &ldquo;Not sure yet&rdquo; in the form and tell us what you have in mind.</p>
+            <p>Tell us what you have in mind in your message, and we&rsquo;ll help you choose.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="size" aria-labelledby="size-title">
-    <div class="wrap">
-      <div class="sizebox">
-        <div style="position:relative">
-          <p class="label" style="margin-bottom:18px">Size guide</p>
-          <h2 class="heading" id="size-title">Free size, explained</h2>
-          <p class="small" style="margin-top:22px;max-width:40ch">Our pieces are cut generously, so one size is designed to flow on a wide range of bodies. Length and drape differ from piece to piece, so tell us a little about you and we&rsquo;ll tell you how a piece will sit.</p>
-          <p class="small" data-reveal style="margin-top:14px">Our size chart is also in the <a class="text-link" href="{IG}" target="_blank" rel="noopener">Size chart highlight on Instagram</a>.</p>
-        </div>
-        <div style="position:relative">
-          <table class="sizebox__table">
-            <caption class="sr-only">What to send us for fit advice</caption>
-            <thead><tr><th scope="col">Send us</th><th scope="col">Why it helps</th></tr></thead>
-            <tbody>
-              <tr><td>Your height</td><td>So we can tell you where the hem will fall</td></tr>
-              <tr><td>Your usual size</td><td>So we can compare with how the piece is cut</td></tr>
-              <tr><td>How you like it to fall</td><td>Ankle or floor length, relaxed or neat</td></tr>
-              <tr><td>The occasion</td><td>So we can suggest the right piece and fabric</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--mist" id="faq" aria-labelledby="faq-title">
-    <div class="wrap grid-3">
-      <p class="label">Questions</p>
-      <div>
-        <h2 class="heading" id="faq-title" style="margin-bottom:clamp(28px,3vw,48px)">Questions</h2>
-        <div class="faq">
-{faq_html}
-        </div>
-      </div>
-      <span aria-hidden="true"></span>
-    </div>
-  </section>
 </main>
 """ + FOOTER + SCRIPTS
 
@@ -822,7 +771,7 @@ def img_tags(paths):
 
 
 PAGES = [
-    ("/", "1.0", [f"assets/img/shoot/{n}.webp" for n, _ in HERO_PHOTOS]),
+    ("/", "1.0", [f"assets/img/shoot/{TOP_PHOTO[0]}.webp"] + [f"assets/img/shoot/{n}.webp" for n, _ in HERO_PHOTOS]),
     ("/shop.html", "0.9", ["assets/img/omalicha-mannequin.webp", "assets/img/shoot/wifey-seated.webp",
                            "assets/img/shoot/abira-front.webp", "assets/img/shoot/abira-set.webp"]),
     ("/about.html", "0.6", ["assets/img/shoot/gold-pleats.webp", "assets/img/shoot/circles-side.webp",

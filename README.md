@@ -4,10 +4,10 @@
 
 | Page | File | What's on it |
 | --- | --- | --- |
-| Home | `index.html` | Laid out section by section after moyeafrica.com: the three shoot photos changing one at a time (a wide banner on laptops), a sideways row of pieces with arrows, the two collections with their names on the photos, a big photo, a photo banner with a button, the campaign film filling a dark card with words on it, and links to Instagram, Threads and WhatsApp beside slowly floating photos. Each photo appears only once per page |
+| Home | `index.html` | Laid out section by section after moyeafrica.com: the seated photo in gold trousers, a sideways row of pieces with arrows, the two collections with their names on the photos, four shoot photos changing one at a time, the campaign film filling a dark card with words on it, and links to Instagram, Threads and WhatsApp. Each photo appears only once per page |
 | Shop | `shop.html` | All pieces with filters, a product details panel, and the bag |
-| About | `about.html` | A big photo with "About ADA BEKE" (as Moye's About page), a photo beside the cream "Our story" panel, a quote from Ada, the full "We're back" letter beside a photo, Chic / relaxed / Elegance |
-| Contact | `contact.html` | How to order, a WhatsApp contact form, the free-size guide and questions |
+| About | `about.html` | A big photo with "About ADA BEKE" (as Moye's About page), a photo beside the cream "Our story" panel, a quote from Ada, the full "We're back" letter beside a photo, Chic / relaxed / Elegance, and the questions (free size, delivery, paying, what comes with a piece, the next drop) |
+| Contact | `contact.html` | A WhatsApp button, a short contact form (name, city, message) that opens WhatsApp, and links to WhatsApp, Instagram and Threads |
 | Your order | `order.html` | Where Paystack sends customers after paying: "Thank you" with their order, or "Payment not completed" |
 | Admin | `admin/` | The dashboard: sales, orders, pieces, delivery fees (password protected, hidden from search engines) |
 
@@ -136,7 +136,7 @@ Portrait photos (4:5) look best, and the second photo shows when the shopper hov
 
 The photographer's pictures live in `assets/img/shoot/`, each in two sizes: `name.webp` (1600×2000, for big screens and sharp phone screens) and `name-800.webp` (800×1000). Phones, laptops and thumbnails each get the size they need automatically, as long as a piece's photo path points at the big one (`assets/img/shoot/name.webp`).
 
-These are ready but not in the shop yet, because the pieces need a name and price: the white boubou with orange circles (`circles-open`, `circles-side`, `circles-lean`, `circles-back`), the navy, red and orange checked boubou (`check-vine`, `check-doors`), both together (`duo-doors`), and the black shirt with gold pleated trousers (`gold-pleats`).
+These are ready but not in the shop yet, because the pieces need a name and price: the white boubou with orange circles (`circles-open`, `circles-side`, `circles-lean`, `circles-back`), the navy, red and orange checked boubou (`check-vine`, `check-doors`), both together (`duo-doors`), and the black shirt with gold pleated trousers (`gold-pleats`, `gold-seated`; both are on the home page).
 
 ## Design
 
@@ -149,7 +149,7 @@ These are ready but not in the shop yet, because the pieces need a name and pric
 ## Search, sharing and metadata
 
 - Every page has a title, description, canonical address, and share previews for WhatsApp, Instagram, X and others, using branded 1200×630 images in `assets/img/og/`.
-- Structured data tells Google about the store (with WhatsApp contact and Instagram), the pages, and the contact page's questions. On the shop page, each priced piece is listed as a product with its price in naira and whether it's in stock, generated from the live list.
+- Structured data tells Google about the store (with WhatsApp contact and Instagram), the pages, and the About page's questions. On the shop page, each priced piece is listed as a product with its price in naira and whether it's in stock, generated from the live list.
 - `robots.txt` allows the shop pages, keeps `/admin`, `/api/` and the order page out of search engines, and points to `sitemap.xml`, which lists the four pages and their main photos.
 - `site.webmanifest` plus the icons in `assets/img/icons/` let people add the site to their home screen with the aqua ADA BEKE icon.
 - `404.html` is a simple "Page not found" page that Vercel shows for any wrong address.
@@ -164,7 +164,7 @@ If the site moves to its own domain, change `SITE` at the top of `tools/build_pa
 
 ## Home photos
 
-Three photos from the shoot, set in the `HERO_PHOTOS` list in the page builder: the circle-print boubou, Abira and Wifey, shown with their real backgrounds. Phones show one at a time (they change every 5 seconds, or swipe, or tap a dot); laptops show all three side by side. Further down, `duo-doors-wide.webp` is the wide lookbook photo and four smaller shoot photos make the collage beside the social links. To change a photo, put the new one in `assets/img/shoot/` in the two sizes described under "Photos from the shoot" and edit its line in `HERO_PHOTOS`. The announcement bar's notes are in `ANNOUNCE` at the top of the page builder.
+The page opens with one photo, set as `TOP_PHOTO` in the page builder: the seated model in the black shirt and gold pleated trousers (`gold-seated`, 1024×1280, the size it was sent in). Further down, four photos change one at a time every 5 seconds (or swipe on a phone), set in the `HERO_PHOTOS` list: the circle-print boubou, the Abira pair, the checked boubou and the standing gold trousers. All are shown with their real backgrounds and never cropped on laptops: the whole photo sits in the middle of a wide banner, with a soft blurred copy of itself either side (from a tiny `name-blur.webp`, 40×50, which phones never download). To change a photo, put the new one in `assets/img/shoot/` in the sizes described under "Photos from the shoot", make its `-blur.webp`, and edit its line in `HERO_PHOTOS` (or `TOP_PHOTO`). The announcement bar's notes are in `ANNOUNCE` at the top of the page builder.
 
 ## Speed
 

@@ -382,11 +382,14 @@ ul, ol { padding: 0; list-style: none; }
 .hero__slides { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--mist); }
 .slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 0.9s var(--ease-in-out); }
 .slide.is-active { opacity: 1; z-index: 1; }
-.slide img { width: 100%; height: 100%; object-fit: cover; }
+.slide img { position: relative; width: 100%; height: 100%; object-fit: cover; }
+.slide .slide__bg { display: none; }
+/* laptops: the whole photo, never cropped, with a blurred copy of itself either side */
 @media (min-width: 900px) {
   .hero { padding-top: calc(var(--header-h) + 24px); }
   .hero__slides { aspect-ratio: auto; width: min(1210px, calc(100% - 2 * var(--gutter))); height: min(784px, 54vw); margin-inline: auto; }
-  .slide img { object-position: center 6%; }
+  .slide img { object-fit: contain; }
+  .slide .slide__bg { display: block; position: absolute; inset: 0; object-fit: cover; filter: blur(48px) saturate(0.85); transform: scale(1.2); opacity: 0.5; }
 }
 
 .hero__desc { max-width: 44ch; font-size: 15.5px; line-height: 1.6; color: var(--muted); }
@@ -417,6 +420,7 @@ ul, ol { padding: 0; list-style: none; }
 .band { margin-top: var(--header-h); padding: clamp(30px, 3.4vw, 44px) var(--gutter); background: var(--aqua); color: var(--ink); text-align: center; }
 .band__title { font-size: clamp(24px, 2.6vw, 34px); font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; }
 .intro { padding-block: clamp(28px, 3vw, 44px) 0; }
+.intro + .section--mist { margin-top: clamp(32px, 4vw, 56px); } /* a tinted section never touches the button above it */
 .intro__inner { display: grid; justify-items: center; gap: 18px; text-align: center; }
 .intro--tall { min-height: 40svh; }
 .crumbs { display: flex; gap: 10px; align-items: center; }
@@ -565,7 +569,7 @@ ul, ol { padding: 0; list-style: none; }
 }
 
 /* --------------------------------------------------------------------------
-   Home — sideways rows, big photo, photo banner, film card, collage, gallery
+   Home — sideways rows, photo loop, film card, social links
    -------------------------------------------------------------------------- */
 /* rows of tall photos edge to edge: 3 across on laptops, 2 on phones, arrows at the sides */
 .rail-wrap { position: relative; }
@@ -602,17 +606,8 @@ ul, ol { padding: 0; list-style: none; }
 .rail__arrow--next { right: 10px; }
 @media (max-width: 899px) { .rail__arrow { width: 30px; height: 30px; margin-top: calc((100vw - 6px) / 2 * 0.75 - 15px); } .rail__arrow svg { width: 13px; height: 13px; } }
 
-/* big photo: full width on phones, a wide inset on laptops */
-.feature img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-@media (min-width: 700px) { .feature img { width: min(1210px, calc(100% - 2 * var(--gutter))); margin-inline: auto; aspect-ratio: 1210 / 784; } }
+/* the photo loop further down uses the same frame as the top photo */
 
-/* photo banner with a title and a white button, as Moye's "Plains by Móye" */
-.photo-banner { position: relative; overflow: hidden; width: min(1410px, calc(100% - 2 * 15px)); margin-inline: auto; color: var(--white); }
-.photo-banner img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 18% center; }
-.photo-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(20deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.12) 40%, rgba(0, 0, 0, 0) 60%); pointer-events: none; }
-.photo-banner__text { position: absolute; z-index: 1; left: clamp(18px, 2vw, 30px); bottom: clamp(22px, 4vw, 52px); display: grid; justify-items: start; gap: 16px; }
-.photo-banner__title { font-size: clamp(20px, 2vw, 28px); font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; }
-@media (min-width: 700px) { .photo-banner img { aspect-ratio: 1410 / 640; object-position: center 30%; } }
 
 /* dark card with the campaign film filling it and the words on top, as Moye's
    "From Ancestral Wardrobes" card; no pause button */
@@ -643,7 +638,7 @@ ul, ol { padding: 0; list-style: none; }
   .film-card__shade { background: linear-gradient(90deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.3) 38%, rgba(0, 0, 0, 0.08) 55%, rgba(0, 0, 0, 0.35) 100%); }
 }
 
-/* social block: words and buttons, then Moye's floating collage */
+/* social block: words and buttons */
 .social { display: grid; gap: 48px; align-items: center; }
 .social__text { display: grid; justify-items: center; gap: 18px; text-align: center; }
 .social__title { max-width: 18ch; font-size: clamp(26px, 2.6vw, 34px); font-weight: 400; line-height: 1.25; }
@@ -651,40 +646,7 @@ ul, ol { padding: 0; list-style: none; }
 .social__text .small { max-width: 40ch; }
 .social__links { display: grid; gap: 14px; width: min(100%, 420px); }
 .social__links .pill { width: 100%; border-radius: 14px; }
-@media (min-width: 900px) { .social { grid-template-columns: 1fr 1.6fr; gap: 4vw; } }
 
-/* the photos overlap and drift slowly (Moye's positions and float1-5) */
-.collage-wrap { position: relative; width: 100%; height: 70vw; max-height: 700px; min-height: 400px; overflow: hidden; }
-.collage { position: relative; width: 100%; height: 100%; }
-.collage img { position: absolute; display: block; object-fit: cover; transition: transform 0.4s; }
-.collage img:hover { transform: scale(1.06) !important; z-index: 10 !important; animation-play-state: paused !important; }
-.collage .img1 { width: 38%; height: 65%; top: 5%; left: 0; z-index: 2; animation: float1 7s ease-in-out infinite; }
-.collage .img2 { width: 30%; height: 55%; top: 0; left: 30%; z-index: 3; animation: float2 9s ease-in-out infinite; }
-.collage .img3 { width: 26%; height: 50%; top: 45%; left: 15%; z-index: 4; animation: float3 8s ease-in-out infinite; }
-.collage .img4 { width: 32%; height: 58%; top: 18%; left: 52%; z-index: 1; animation: float4 10s ease-in-out infinite; }
-.collage .img5 { width: 26%; height: 46%; top: 6%; left: 72%; z-index: 2; animation: float5 6s ease-in-out infinite; }
-@media (min-width: 900px) { .collage-wrap { height: min(700px, 42vw); } }
-@media (max-width: 768px) {
-  .collage-wrap { height: 120vw; }
-  .collage .img1 { width: 55%; height: 50%; top: 2%; left: 0; }
-  .collage .img2 { width: 45%; height: 42%; top: 0; left: 48%; }
-  .collage .img3 { width: 40%; height: 38%; top: 45%; left: 5%; }
-  .collage .img4 { width: 48%; height: 45%; top: 40%; left: 45%; }
-  .collage .img5 { display: none; }
-}
-@media (max-width: 480px) {
-  .collage-wrap { height: 150vw; }
-  .collage .img1 { width: 60%; height: 48%; top: 2%; left: 0; }
-  .collage .img2 { width: 50%; height: 40%; top: 0; left: 44%; }
-  .collage .img3 { width: 45%; height: 36%; top: 46%; left: 3%; }
-  .collage .img4 { width: 52%; height: 42%; top: 42%; left: 46%; }
-}
-@keyframes float1 { 0% { transform: translate(0, 0) rotate(0); } 20% { transform: translate(12px, -20px) rotate(0.5deg); } 40% { transform: translate(-8px, -35px) rotate(-0.5deg); } 60% { transform: translate(16px, -18px) rotate(0.3deg); } 80% { transform: translate(-6px, -28px) rotate(-0.3deg); } 100% { transform: translate(0, 0) rotate(0); } }
-@keyframes float2 { 0% { transform: translate(0, 0) rotate(0); } 20% { transform: translate(-15px, 22px) rotate(-0.6deg); } 40% { transform: translate(10px, 38px) rotate(0.4deg); } 60% { transform: translate(-18px, 16px) rotate(-0.4deg); } 80% { transform: translate(8px, 30px) rotate(0.6deg); } 100% { transform: translate(0, 0) rotate(0); } }
-@keyframes float3 { 0% { transform: translate(0, 0) rotate(0); } 20% { transform: translate(18px, -15px) rotate(0.7deg); } 40% { transform: translate(8px, -30px) rotate(-0.5deg); } 60% { transform: translate(-12px, -12px) rotate(0.4deg); } 80% { transform: translate(14px, -25px) rotate(-0.6deg); } 100% { transform: translate(0, 0) rotate(0); } }
-@keyframes float4 { 0% { transform: translate(0, 0) rotate(0); } 20% { transform: translate(-12px, -25px) rotate(-0.4deg); } 40% { transform: translate(16px, -15px) rotate(0.6deg); } 60% { transform: translate(8px, -32px) rotate(-0.5deg); } 80% { transform: translate(-10px, -20px) rotate(0.3deg); } 100% { transform: translate(0, 0) rotate(0); } }
-@keyframes float5 { 0% { transform: translate(0, 0) rotate(0); } 20% { transform: translate(14px, 18px) rotate(0.5deg); } 40% { transform: translate(-10px, 28px) rotate(-0.6deg); } 60% { transform: translate(18px, 12px) rotate(0.4deg); } 80% { transform: translate(-8px, 22px) rotate(-0.4deg); } 100% { transform: translate(0, 0) rotate(0); } }
-@media (prefers-reduced-motion: reduce) { .collage img { animation: none; } }
 
 
 /* --------------------------------------------------------------------------
@@ -970,24 +932,8 @@ ul, ol { padding: 0; list-style: none; }
 }
 
 /* --------------------------------------------------------------------------
-   Contact — steps, form, FAQ
+   Contact form; questions (About)
    -------------------------------------------------------------------------- */
-.steps { display: grid; gap: 1px; background: var(--line); border-block: 1px solid var(--line); counter-reset: step; }
-.step { display: grid; gap: 14px; padding: 28px 0 32px; background: var(--white); counter-increment: step; }
-.step::before {
-  content: counter(step, decimal-leading-zero);
-  font-family: var(--font-sans);
-  font-style: normal;
-  font-size: 22px;
-  color: var(--teal-ink);
-}
-.step h3 { font-size: clamp(18px, 1.6vw, 21px); font-weight: 400; line-height: 1.25; }
-.step p { color: var(--muted); font-size: 15px; max-width: 30ch; }
-@media (min-width: 900px) {
-  .steps { grid-template-columns: repeat(4, 1fr); }
-  .step { padding: 32px var(--gutter) 40px; }
-  .step:first-child { padding-left: 0; }
-}
 
 .contact { display: grid; gap: 56px; }
 @media (min-width: 1024px) { .contact { grid-template-columns: 1.3fr 1fr; gap: 7vw; } }
@@ -1073,13 +1019,6 @@ ul, ol { padding: 0; list-style: none; }
 .faq .answer a { color: var(--teal-ink); text-decoration: underline; text-underline-offset: 3px; }
 .faq details[open] .answer { animation: answer-in 0.6s var(--ease-out); }
 @keyframes answer-in { from { opacity: 0; transform: translateY(-6px); } }
-
-.sizebox { display: grid; gap: 28px; padding: clamp(28px, 4vw, 56px); background: var(--mist); }
-.sizebox__table { width: 100%; border-collapse: collapse; font-size: 15px; }
-.sizebox__table th,
-.sizebox__table td { padding: 12px 8px 12px 0; text-align: left; border-bottom: 1px solid var(--line); }
-.sizebox__table th { font-weight: 500; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-@media (min-width: 900px) { .sizebox { grid-template-columns: 1fr 1.2fr; gap: 6vw; } }
 
 /* --------------------------------------------------------------------------
    Lottie illustration
@@ -1375,3 +1314,7 @@ html:not(.js) .skel-card { display: none; }
 .coupon .hint:empty { display: none; }
 .coupon .hint { color: var(--teal-ink); }
 .checkout__fx { font-size: 12px; color: var(--muted); text-align: right; }
+
+/* About: questions (moved from the Contact page) */
+.faq-wrap { max-width: 860px; }
+.faq-wrap .heading { margin-bottom: clamp(20px, 2.4vw, 32px); }
