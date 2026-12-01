@@ -134,7 +134,7 @@ Portrait photos (4:5) look best, and the second photo shows when the shopper hov
 
 ### Photos from the shoot
 
-The photographer's pictures live in `assets/img/shoot/`, each in two sizes: `name.webp` (1600×2000, for big screens and sharp phone screens) and `name-800.webp` (800×1000). Phones, laptops and thumbnails each get the size they need automatically, as long as a piece's photo path points at the big one (`assets/img/shoot/name.webp`).
+The photographer's pictures live in `assets/img/shoot/`, each in two sizes: `name.webp` (1600×2000, for big screens and sharp phone screens) and `name-800.webp` (800×1000), saved as WebP at quality 84 and 80 (the wide laptop versions at 84) so skin and fabric texture stay crisp. Always make them from the photographer's full-size files, never from a WhatsApp copy: WhatsApp shrinks photos to about 1280 pixels and blurs them. Phones, laptops and thumbnails each get the size they need automatically, as long as a piece's photo path points at the big one (`assets/img/shoot/name.webp`).
 
 These are ready but not in the shop yet, because the pieces need a name and price: the white boubou with orange circles (`circles-open`, `circles-side`, `circles-lean`, `circles-back`), the navy, red and orange checked boubou (`check-vine`, `check-doors`), both together (`duo-doors`), and the black shirt with gold pleated trousers (`gold-pleats`, `gold-seated`; both are on the home page).
 
