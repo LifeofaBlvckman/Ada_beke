@@ -76,7 +76,7 @@
      0. Skeleton loading: photos shimmer until they arrive, then settle in
      ====================================================================== */
   function watchImg(img) {
-    if (img.__skel || !img.getAttribute("src") || img.classList.contains("slide__bg")) return; // slides get a src later
+    if (img.__skel || !img.getAttribute("src")) return; // slides get a src later
     img.__skel = true;
     if (img.complete && img.naturalWidth) return;      // already here: no placeholder
     img.classList.add("skel");
@@ -1171,6 +1171,10 @@
     function load(i) {
       var im = slides[i] && $("img[data-src]", slides[i]);
       if (!im) return;
+      $$("source[data-srcset]", slides[i]).forEach(function (s) { // the laptop version
+        s.srcset = s.getAttribute("data-srcset");
+        s.removeAttribute("data-srcset");
+      });
       im.srcset = im.getAttribute("data-srcset");
       im.removeAttribute("data-srcset");
       im.src = im.getAttribute("data-src");

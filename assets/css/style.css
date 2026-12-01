@@ -382,14 +382,13 @@ ul, ol { padding: 0; list-style: none; }
 .hero__slides { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--mist); }
 .slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 0.9s var(--ease-in-out); }
 .slide.is-active { opacity: 1; z-index: 1; }
-.slide img { position: relative; width: 100%; height: 100%; object-fit: cover; }
-.slide .slide__bg { display: none; }
-/* laptops: the whole photo, never cropped, with a blurred copy of itself either side */
+.slide picture { display: block; width: 100%; height: 100%; }
+.slide img { width: 100%; height: 100%; object-fit: cover; }
+/* laptops: a wide banner filled edge to edge by the wide version of each photo */
 @media (min-width: 900px) {
   .hero { padding-top: calc(var(--header-h) + 24px); }
   .hero__slides { aspect-ratio: auto; width: min(1210px, calc(100% - 2 * var(--gutter))); height: min(784px, 54vw); margin-inline: auto; }
-  .slide img { object-fit: contain; }
-  .slide .slide__bg { display: block; position: absolute; inset: 0; object-fit: cover; filter: blur(48px) saturate(0.85); transform: scale(1.2); opacity: 0.5; }
+  .slide img { object-position: center 25%; }
 }
 
 .hero__desc { max-width: 44ch; font-size: 15.5px; line-height: 1.6; color: var(--muted); }

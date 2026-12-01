@@ -134,7 +134,9 @@ def crumbs_ld(name, path):
 def head(title, desc, page, path, og_image, og_alt, graph=None, robots="index, follow, max-image-preview:large"):
     url = SITE + path
     preload = (f'<link rel="preload" as="image" href="assets/img/shoot/{TOP_PHOTO[0]}.webp" '
-               f'imagesrcset="{top_set()}" imagesizes="{HERO_SIZES}" fetchpriority="high">\n'
+               f'imagesrcset="{top_set()}" imagesizes="100vw" media="(max-width: 899px)" fetchpriority="high">\n'
+               f'<link rel="preload" as="image" href="assets/img/shoot/{TOP_PHOTO[0]}-wide.webp" '
+               f'media="(min-width: 900px)" fetchpriority="high">\n'
                if page == "home" else "")
     data = ld({"@context": "https://schema.org", "@graph": graph}) if graph else ""
     return f"""<!doctype html>
@@ -290,14 +292,18 @@ HERO_PHOTOS = [
     ("check-doors", "Model in a navy, red and orange checked boubou at arched black doors"),
     ("gold-pleats", "Model standing in a sheer black shirt and gold pleated wide-leg trousers"),
 ]
-# Laptops show the whole photo (4:5) in a banner up to 784px tall, with a soft
-# blurred copy of the same photo filling the sides.
-HERO_SIZES = "(min-width: 1452px) 628px, (min-width: 900px) 43.2vw, 100vw"
+# Phones show the whole upright photo. Laptops show a wide (3:2) version cut from
+# the photographer's original, filling the banner: name-wide.webp (2400 wide) and
+# name-wide-1600.webp (see "Home photos" in the README).
+WIDE_MEDIA = "(min-width: 900px)"
+WIDE_SIZES = "(min-width: 1300px) 1210px, 94vw"
 
 
-def blur_img(n):
-    """Tiny copy of the photo, blurred by CSS to fill the banner's sides on laptops."""
-    return f'<img class="slide__bg" src="assets/img/shoot/{n}-blur.webp" alt="" aria-hidden="true" width="40" height="50" loading="lazy">'
+def wide_source(n, lazy=False):
+    """<source> that swaps in the wide version of a photo on laptops."""
+    pre = "data-" if lazy else ""
+    return (f'<source media="{WIDE_MEDIA}" {pre}srcset="assets/img/shoot/{n}-wide-1600.webp 1600w, '
+            f'assets/img/shoot/{n}-wide.webp 2400w" sizes="{WIDE_SIZES}">')
 
 
 def shoot_set(n):
@@ -323,9 +329,9 @@ def slides_html():
         pre = "data-" if k else ""
         extra = ' loading="lazy"' if not k else ""
         figs.append(
-            f'      <figure class="slide{"" if k else " is-active"}">{blur_img(n)}'
+            f'      <figure class="slide{"" if k else " is-active"}"><picture>{wide_source(n, lazy=bool(k))}'
             f'<img {pre}src="assets/img/shoot/{n}.webp" {pre}srcset="{shoot_set("shoot/" + n)}" '
-            f'sizes="{HERO_SIZES}" alt="{alt}" width="1600" height="2000" decoding="async"{extra}></figure>')
+            f'sizes="100vw" alt="{alt}" width="1600" height="2000" decoding="async"{extra}></picture></figure>')
     return "\n".join(figs)
 
 
@@ -345,7 +351,7 @@ home = head(
   <h1 class="sr-only">ADA BEKE: free-size fashion, made in Nigeria</h1>
   <section class="hero" aria-label="New collection">
     <div class="hero__slides">
-      <figure class="slide is-active">{blur_img(TOP_PHOTO[0])}<img src="assets/img/shoot/{TOP_PHOTO[0]}.webp" srcset="{top_set()}" sizes="{HERO_SIZES}" alt="{TOP_PHOTO[1]}" width="{TOP_PHOTO[2]}" height="{TOP_PHOTO[3]}" decoding="async" fetchpriority="high"></figure>
+      <figure class="slide is-active"><picture><source media="{WIDE_MEDIA}" srcset="assets/img/shoot/{TOP_PHOTO[0]}-wide.webp"><img src="assets/img/shoot/{TOP_PHOTO[0]}.webp" srcset="{top_set()}" sizes="100vw" alt="{TOP_PHOTO[1]}" width="{TOP_PHOTO[2]}" height="{TOP_PHOTO[3]}" decoding="async" fetchpriority="high"></picture></figure>
     </div>
   </section>
 
