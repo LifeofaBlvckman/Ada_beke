@@ -228,8 +228,13 @@
   function renderProducts() {
     $$("[data-products]").forEach(function (box) {
       if (box.getAttribute("data-products") === "rail") {
-        // Home: every piece in a row that scrolls sideways (arrows at the sides)
-        box.innerHTML = PRODUCTS.map(function (p, i) { return '<div class="rail__item">' + cardHTML(p, i, 70) + "</div>"; }).join("");
+        // Home: every piece in a row that slides sideways on its own. A copy of
+        // the cards follows the real ones so the row can loop forever; screen
+        // readers and the keyboard skip the copy.
+        var cards = PRODUCTS.map(function (p, i) { return cardHTML(p, i, 70); });
+        box.innerHTML = cards.map(function (c) { return '<div class="rail__item">' + c + "</div>"; }).join("") +
+          cards.map(function (c) { return '<div class="rail__item rail__item--copy" aria-hidden="true">' + c + "</div>"; }).join("");
+        $$(".rail__item--copy a, .rail__item--copy button", box).forEach(function (el) { el.tabIndex = -1; });
       } else {
         box.innerHTML = PRODUCTS.length
           ? PRODUCTS.map(function (p, i) { return cardHTML(p, i); }).join("")
@@ -287,8 +292,10 @@
     var box = $("[data-collections]");
     if (!box) return;
     var sec = box.closest("[data-collections-section]");
-    if (sec) sec.hidden = !COLLECTIONS.length;
-    box.innerHTML = COLLECTIONS.map(function (c, i) {
+    var hide = (box.getAttribute("data-hide") || "").split(/\s+/); // e.g. Freedom on the home page
+    var list = COLLECTIONS.filter(function (c) { return hide.indexOf(c.id) < 0; });
+    if (sec) sec.hidden = !list.length;
+    box.innerHTML = list.map(function (c, i) {
       var count = PRODUCTS.filter(function (p) { return p.collection === c.id; }).length;
       return '<a class="col-card" href="shop.html?c=' + encodeURIComponent(c.id) + '" data-reveal style="--d:' + i * 120 + 'ms">' +
         '<div class="col-card__media">' + (c.image ? '<img ' + sized(c.image, "(min-width: 640px) 50vw, 100vw") + ' alt="" loading="lazy" decoding="async">' : "") + "</div>" +
@@ -1217,23 +1224,82 @@
     schedule();
   })();
 
-  /* Rows that scroll sideways (pieces, looks): arrows move one card; at the end
-     they go back to the start, as Moye's sliders do */
+  /* The row of pieces slides one card along every few seconds and loops forever,
+     on phones and laptops. When it reaches the copy of the cards it jumps back to
+     the same picture among the real ones, so the jump can't be seen. It waits while
+     a finger or the mouse is on it, while it has keyboard focus, while it is off
+     screen or a piece is open, and stays still for people who ask for less motion.
+     The arrows move one card either way, also in a loop. */
   $$("[data-rail]").forEach(function (rail) {
     var wrap = rail.parentElement;
+    var EVERY = 3500;
+    var timer = null, settle = null, hovered = false, touching = false, focused = false, onScreen = false;
     function step() {
       var it = $(".rail__item", rail);
       return it ? it.getBoundingClientRect().width + 6 : rail.clientWidth;
     }
+    function loopWidth() { // how far along the copy starts; 0 when there's no loop
+      var first = $(".rail__item", rail), copy = $(".rail__item--copy", rail);
+      return first && copy && !copy.hidden ? copy.getBoundingClientRect().left - first.getBoundingClientRect().left : 0;
+    }
+    function update() { // loop only when there are more pieces than fit on the screen
+      var real = $$(".rail__item:not(.rail__item--copy)", rail).length;
+      var loop = real * step() > rail.clientWidth + 10;
+      $$(".rail__item--copy", rail).forEach(function (c) { c.hidden = !loop; });
+    }
+    function wrapAround() {
+      var lw = loopWidth();
+      if (lw && !touching && rail.scrollLeft >= lw - 2) rail.scrollLeft -= lw;
+    }
     function go(dir) {
+      var lw = loopWidth();
+      var how = reduceMotion ? "auto" : "smooth";
+      if (lw) {
+        wrapAround();
+        if (dir < 0 && rail.scrollLeft < 4) rail.scrollLeft += lw;
+        rail.scrollTo({ left: rail.scrollLeft + dir * step(), behavior: how });
+        return;
+      }
       var max = rail.scrollWidth - rail.clientWidth;
       var to = rail.scrollLeft + dir * step();
       if (dir > 0 && rail.scrollLeft >= max - 4) to = 0;
       else if (dir < 0 && rail.scrollLeft <= 4) to = max;
-      rail.scrollTo({ left: to, behavior: reduceMotion ? "auto" : "smooth" });
+      rail.scrollTo({ left: to, behavior: how });
     }
-    $$("[data-rail-prev]", wrap).forEach(function (b) { b.addEventListener("click", function () { go(-1); }); });
-    $$("[data-rail-next]", wrap).forEach(function (b) { b.addEventListener("click", function () { go(1); }); });
+    function schedule(wait) {
+      clearTimeout(timer);
+      if (reduceMotion) return;
+      timer = setTimeout(function () {
+        if (!hovered && !touching && !focused && onScreen && !doc.hidden && !$("dialog[open]") && loopWidth()) go(1);
+        schedule();
+      }, wait || EVERY);
+    }
+    $$("[data-rail-prev]", wrap).forEach(function (b) { b.addEventListener("click", function () { go(-1); schedule(); }); });
+    $$("[data-rail-next]", wrap).forEach(function (b) { b.addEventListener("click", function () { go(1); schedule(); }); });
+    rail.addEventListener("scroll", function () {
+      clearTimeout(settle);
+      settle = setTimeout(wrapAround, 150);
+    }, { passive: true });
+    wrap.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hovered = true; });
+    wrap.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") { hovered = false; schedule(); } });
+    rail.addEventListener("touchstart", function () { touching = true; }, { passive: true });
+    function untouch() {
+      touching = false;
+      clearTimeout(settle);
+      settle = setTimeout(wrapAround, 150);
+      schedule(EVERY + 2000); // a little longer after a swipe
+    }
+    rail.addEventListener("touchend", untouch, { passive: true });
+    rail.addEventListener("touchcancel", untouch, { passive: true });
+    wrap.addEventListener("focusin", function () { focused = true; });
+    wrap.addEventListener("focusout", function () { focused = false; schedule(); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; }, { threshold: 0.3 }).observe(rail);
+    } else onScreen = true;
+    doc.addEventListener("ada:products", update);
+    window.addEventListener("resize", update);
+    update();
+    schedule();
   });
 
   /* Search engines: the shop's pieces as structured data, from products.js */

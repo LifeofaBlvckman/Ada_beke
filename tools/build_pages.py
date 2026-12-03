@@ -135,7 +135,8 @@ def head(title, desc, page, path, og_image, og_alt, graph=None, robots="index, f
     preload = (f'<link rel="preload" as="image" href="assets/img/shoot/{TOP_PHOTO[0]}.webp" '
                f'imagesrcset="{top_set()}" imagesizes="100vw" media="(max-width: 899px)" fetchpriority="high">\n'
                f'<link rel="preload" as="image" href="assets/img/shoot/{TOP_PHOTO[0]}-wide.webp" '
-               f'media="(min-width: 900px)" fetchpriority="high">\n'
+               f'imagesrcset="assets/img/shoot/{TOP_PHOTO[0]}-wide-1600.webp 1600w, assets/img/shoot/{TOP_PHOTO[0]}-wide.webp 2400w" '
+               f'imagesizes="{WIDE_SIZES}" media="(min-width: 900px)" fetchpriority="high">\n'
                if page == "home" else "")
     data = ld({"@context": "https://schema.org", "@graph": graph}) if graph else ""
     return f"""<!doctype html>
@@ -282,13 +283,14 @@ SCRIPTS = f"""<script src="assets/js/products.js?v={V_PRODUCTS}"></script>
 # Home: three shoot photos with their own backgrounds. Phones show one at a time
 # (they change on their own, swipe or tap a dot); laptops show all three side by side.
 # The words sit under the photos, never on the clothes.
-# The seated photo opens the page on its own.
-TOP_PHOTO = ("gold-seated", "Model seated in a sheer black shirt and gold pleated wide-leg trousers", 1024, 1280)
+# The two models at the doors open the page on their own.
+TOP_PHOTO = ("duo-doors", "Two models at arched black doors, one in a white boubou with large orange circle prints, "
+             "one in a navy, red and orange checked boubou", 1600, 2000)
 # Further down, these change one at a time (Moye-style banner on laptops).
 HERO_PHOTOS = [
     ("circles-open", "Model with arms outstretched in a white boubou with large orange circle prints"),
     ("abira-duo", "Two models in the rust and cobalt Abira hoodie set"),
-    ("check-doors", "Model in a navy, red and orange checked boubou at arched black doors"),
+    ("check-vine", "Model in a navy, red and orange checked boubou, reaching for the vines on an orange wall"),
     ("gold-pleats", "Model standing in a sheer black shirt and gold pleated wide-leg trousers"),
 ]
 # Phones show the whole upright photo. Laptops show a wide (3:2) version cut from
@@ -350,7 +352,7 @@ home = head(
   <h1 class="sr-only">ADA BEKE: free-size fashion, made in Nigeria</h1>
   <section class="hero" aria-label="New collection">
     <div class="hero__slides">
-      <figure class="slide is-active"><picture><source media="{WIDE_MEDIA}" srcset="assets/img/shoot/{TOP_PHOTO[0]}-wide.webp"><img src="assets/img/shoot/{TOP_PHOTO[0]}.webp" srcset="{top_set()}" sizes="100vw" alt="{TOP_PHOTO[1]}" width="{TOP_PHOTO[2]}" height="{TOP_PHOTO[3]}" decoding="async" fetchpriority="high"></picture></figure>
+      <figure class="slide is-active"><picture>{wide_source(TOP_PHOTO[0])}<img src="assets/img/shoot/{TOP_PHOTO[0]}.webp" srcset="{top_set()}" sizes="100vw" alt="{TOP_PHOTO[1]}" width="{TOP_PHOTO[2]}" height="{TOP_PHOTO[3]}" decoding="async" fetchpriority="high"></picture></figure>
     </div>
   </section>
 
@@ -368,7 +370,7 @@ home = head(
 
   <section class="collections" aria-labelledby="col-title" data-collections-section hidden>
     <h2 class="sr-only" id="col-title">Shop by collection</h2>
-    <div class="col-grid" data-collections></div>
+    <div class="col-grid" data-collections data-hide="freedom"></div>
   </section>
 
   <section class="section feature" aria-label="Lookbook">
