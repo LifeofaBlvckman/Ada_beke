@@ -4,9 +4,9 @@
 
 | Page | File | What's on it |
 | --- | --- | --- |
-| Home | `index.html` | Laid out section by section after moyeafrica.com: the seated photo in gold trousers, a sideways row of pieces with arrows, the two collections with their names on the photos, four shoot photos changing one at a time, the campaign film filling a dark card with words on it, and links to Instagram, Threads and WhatsApp. Each photo appears only once per page |
+| Home | `index.html` | Laid out section by section after moyeafrica.com: the seated photo in gold trousers, a sideways row of pieces with arrows, the three collections with their names on the photos, four shoot photos changing one at a time, the campaign film filling a dark card with words on it, and links to Instagram, Threads and WhatsApp. Each photo appears only once per page |
 | Shop | `shop.html` | All pieces with filters, a product details panel, and the bag |
-| About | `about.html` | A big photo with "About ADA BEKE" (as Moye's About page), a photo beside the cream "Our story" panel ("Where fashion meets freedom", a few lines from the "Fashion Express" post), the full "We're back" letter beside a photo, Chic / relaxed / Elegance, and the questions (free size, delivery, paying, what comes with a piece, the next drop) |
+| About | `about.html` | A big photo with "About ADA BEKE" (as Moye's About page), a photo beside the cream "Our story" panel ("Where fashion meets freedom", a few lines from the "Fashion Express" post), the full "We're back" letter beside a photo, Chic / relaxed / Elegance (three photos the same size, each word and its line centred underneath), the three facts (free size, made in Nigeria, delivered worldwide) centred on a light band, and the questions (free size, delivery, paying, what comes with a piece, the next drop) |
 | Contact | `contact.html` | A WhatsApp button, a short contact form (name, city, message) that opens WhatsApp, and links to WhatsApp, Instagram and Threads |
 | Your order | `order.html` | Where Paystack sends customers after paying: "Thank you" with their order, or "Payment not completed" |
 | Admin | `admin/` | The dashboard: sales, orders, pieces, delivery fees (password protected, hidden from search engines) |
@@ -46,7 +46,7 @@ The database is **Supabase** (Postgres). Either way below works:
 - **Easiest, from Vercel:** open the `adabeke` project → **Storage** → **Create Database** → **Supabase**, free plan, region **East US (North Virginia)** so it sits next to the site's functions, and connect it to the project. This adds `POSTGRES_URL` for you.
 - **With a Supabase project you already have:** in Supabase press **Connect**, copy the **Transaction pooler** connection string (port `6543`) and put your database password in it. In Vercel → **Settings → Environment Variables**, add it as `DATABASE_URL`.
 
-To create the tables yourself instead of letting the site do it on its first visit, paste [`supabase/schema.sql`](supabase/schema.sql) into Supabase → **SQL Editor** → **New query** and press **Run**. It makes every table (with row level security on), adds the starting pieces and collections, and is safe to run twice. If the table definitions in `lib/db.js` or the starting pieces change, remake it with `node tools/make_schema_sql.js`.
+To create the tables yourself instead of letting the site do it on its first visit, paste [`supabase/schema.sql`](supabase/schema.sql) into Supabase → **SQL Editor** → **New query** and press **Run**. It makes every table (with row level security on), adds the starting pieces and collections, and is safe to run twice. If the table definitions in `lib/db.js` or the starting pieces change, remake it with `node tools/make_schema_sql.js`. A database set up before the Freedom collection existed gets the Freedom collection and its three pieces added once, automatically, on the next visit; nothing else in it changes, and a Freedom piece deleted in the admin stays deleted.
 
 Then:
 
@@ -103,7 +103,7 @@ Nothing breaks. The shop shows the built-in pieces and collections from `assets/
 
 ### Shop features
 
-- **Collections:** big photo cards on the home page ("Shop by collection") and filter buttons in the shop. A link like `shop.html?c=sets` opens the shop filtered. The site starts with two, **Sets** (Omalicha, Abira) and **Boubous** (Wifey); rename them, change the cover photos or add new ones in the admin. A collection with no pieces stays hidden.
+- **Collections:** big photo cards on the home page ("Shop by collection") and filter buttons in the shop. A link like `shop.html?c=sets` opens the shop filtered. The site starts with three, **Freedom** (the Gia, Bermuda and Purita sets), **Sets** (Omalicha, Abira) and **Boubous** (Wifey); rename them, change the cover photos or add new ones in the admin. A collection with no pieces stays hidden.
 - **Early access:** "Be first to the next drop" in the footer of every page, plus "Get early access" on any piece that's dropping soon. People enter an email address or a WhatsApp number (a Nigerian number like 0803… is turned into +234…). Repeat sign-ups are recognised.
 - **You may also like:** each piece's details panel suggests three others, from the same collection first.
 - **Discount codes:** typed at the online checkout. Each use is counted only once the order is paid.
@@ -136,7 +136,7 @@ Portrait photos (4:5) look best, and the second photo shows when the shopper hov
 
 The photographer's pictures live in `assets/img/shoot/`, each in two sizes: `name.webp` (1600×2000, for big screens and sharp phone screens) and `name-800.webp` (800×1000), saved as WebP at quality 84 and 80 (the wide laptop versions at 84) so skin and fabric texture stay crisp. Always make them from the photographer's full-size files, never from a WhatsApp copy: WhatsApp shrinks photos to about 1280 pixels and blurs them. Phones, laptops and thumbnails each get the size they need automatically, as long as a piece's photo path points at the big one (`assets/img/shoot/name.webp`).
 
-These are ready but not in the shop yet, because the pieces need a name and price: the white boubou with orange circles (`circles-open`, `circles-side`, `circles-lean`, `circles-back`), the navy, red and orange checked boubou (`check-vine`, `check-doors`), both together (`duo-doors`), and the black shirt with gold pleated trousers (`gold-pleats`, `gold-seated`; both are on the home page).
+These are ready but not in the shop yet, because the pieces need a name and price: the white boubou with orange circles (`circles-open`, `circles-side`, `circles-lean`, `circles-back`), the navy, red and orange checked boubou (`check-vine`, `check-doors`), and both together (`duo-doors`). The Freedom pieces use `gia-chair`, `gold-pleats` and `gold-seated` (Gia set), `bermuda` (Bermuda set), `purita` (Purita set) and `coord-duo` (Bermuda and Purita together, also the Freedom cover). `gia-chair`, `bermuda`, `purita` and `coord-duo` are 1024×1280 WhatsApp copies saved at quality 90 and 84; the full-size originals would make them sharper.
 
 ## Design
 
@@ -181,7 +181,9 @@ The site runs on Vercel (https://adabeke.vercel.app), which deploys every push t
 - Delivery options and fees, in the admin's Settings
 - Fit notes for each piece, and the collections' names and cover photos you'd like
 
-- Names, prices and details for the circle-print boubou, the checked boubou and the black shirt with gold trousers (their photos are ready, see "Photos from the shoot")
+- Prices for the Gia, Bermuda and Purita sets (they show "Price on request" until then), their fabrics, and whether any other pieces belong to Freedom
+- The full-size originals of the Gia, Bermuda and Purita photos
+- Names, prices and details for the circle-print boubou and the checked boubou (their photos are ready, see "Photos from the shoot")
 - The original, full-quality photos of the royal blue set and the ash halter dress (the copies we had were too soft for the slideshow), and the full-quality export of the campaign film (the copy we have is 464 pixels wide)
 - Photos for the other pieces on Instagram (silver boubou, ivory set, gingham set, tee & gingham), with names and prices
 - The size chart values, if you want them on the Contact page instead of linking to the Instagram highlight

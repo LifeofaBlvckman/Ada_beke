@@ -550,18 +550,18 @@ about = head(
       </div>
       <div class="values">
         <article class="value">
-          <h3 class="value__word">Chic</h3>
           <div class="value__img">{shoot_img("gold-pleats", "Model in a sheer black shirt and gold pleated wide-leg trousers", VALUE_SIZES)}</div>
+          <h3 class="value__word">Chic</h3>
           <p>Clean lines, rich colour and fabric that catches the light. Pieces that look considered without trying too hard.</p>
         </article>
         <article class="value">
+          <div class="value__img">{shoot_img("circles-side", "Model in a white boubou with orange circle prints, hand in pocket", VALUE_SIZES)}</div>
           <h3 class="value__word">Relaxed</h3>
-          <div class="value__img frame">{shoot_img("circles-side", "Model in a white boubou with orange circle prints, hand in pocket", VALUE_SIZES)}</div>
           <p>Wide, easy shapes you can sit, move and breathe in. Free size means no squeezing into a number.</p>
         </article>
         <article class="value">
-          <h3 class="value__word">Elegance</h3>
           <div class="value__img">{shoot_img("wifey-standing", "Model in the sheer black Wifey boubou, hand raised", VALUE_SIZES)}</div>
+          <h3 class="value__word">Elegance</h3>
           <p>Flowing chiffon and graceful drape that carry you from a quiet day to a special evening.</p>
         </article>
       </div>

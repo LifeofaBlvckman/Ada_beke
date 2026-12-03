@@ -902,29 +902,23 @@ ul, ol { padding: 0; list-style: none; }
   .letter__side { position: sticky; top: calc(var(--header-h) + 32px); align-self: start; }
 }
 
-.values { display: grid; gap: 1px; background: var(--line); border-block: 1px solid var(--line); }
-.value { display: grid; gap: 20px; padding: 32px 0; background: var(--white); }
-.value__word { font-size: clamp(20px, 1.8vw, 24px); font-weight: 400; line-height: 1.2; }
-.value__img { aspect-ratio: 4 / 5; overflow: hidden; background: var(--mist); }
+/* Chic / relaxed / elegance: three photos the same size, the word and a line
+   centred under each; no lines or boxes */
+#values .edit__head { justify-items: center; text-align: center; }
+.values { display: grid; gap: 48px; }
+.value { display: grid; gap: 12px; justify-items: center; align-content: start; text-align: center; }
+.value__img { width: 100%; aspect-ratio: 4 / 5; overflow: hidden; margin-bottom: 10px; background: var(--mist); }
 .value__img img { width: 100%; height: 100%; object-fit: cover; }
-.value p { max-width: 34ch; color: var(--muted); font-size: 15px; }
-@media (min-width: 900px) {
-  .values { grid-template-columns: repeat(3, 1fr); }
-  .value { padding: 40px var(--gutter); }
-  .value:first-child { padding-left: 0; }
-  .value:last-child { padding-right: 0; }
-}
+.value__word { font-size: 14px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; }
+.value p { max-width: 30ch; color: var(--muted); font-size: 15px; text-wrap: balance; }
+@media (min-width: 900px) { .values { grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 28px); } }
 
-.facts { display: grid; gap: 1px; background: var(--line); border-block: 1px solid var(--line); }
-.fact { display: grid; gap: 10px; padding: 28px 0; background: var(--mist); }
-.fact h3 { font-size: clamp(19px, 1.6vw, 22px); font-weight: 400; line-height: 1.25; }
-.fact h3 em { font-family: var(--font-sans); font-style: normal; }
-.fact p { color: var(--muted); font-size: 15px; max-width: 36ch; }
-@media (min-width: 900px) {
-  .facts { grid-template-columns: repeat(3, 1fr); }
-  .fact { padding: 36px var(--gutter); }
-  .fact:first-child { padding-left: 0; }
-}
+/* Free size / made in Nigeria / delivered worldwide: centred on the light band */
+.facts { display: grid; gap: 32px; }
+.fact { display: grid; gap: 8px; justify-items: center; align-content: start; text-align: center; }
+.fact h3 { font-size: 14px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; }
+.fact p { max-width: 30ch; color: var(--muted); font-size: 15px; text-wrap: balance; }
+@media (min-width: 900px) { .facts { grid-template-columns: repeat(3, 1fr); gap: 4vw; } }
 
 /* --------------------------------------------------------------------------
    Contact form; questions (About)

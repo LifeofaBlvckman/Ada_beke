@@ -72,6 +72,51 @@ root.ADA_PRODUCTS = [
     ],
   },
   {
+    id: "gia",
+    name: "Gia set",
+    colour: "Black & gold",
+    price: null, // add the price in naira
+    status: "available",
+    collection: "freedom",
+    badge: "",
+    includes: "Sheer black shirt & gold pleated trousers",
+    fabric: null, // add the fabric name when known
+    fit: "Free size",
+    description:
+      "So chic and stylish. A sheer black shirt with tonal stripes over gold pleated wide-leg trousers that catch the light.",
+    images: ["assets/img/shoot/gia-chair.webp", "assets/img/shoot/gold-pleats.webp", "assets/img/shoot/gold-seated.webp"],
+  },
+  {
+    id: "bermuda",
+    name: "Bermuda set",
+    colour: "Beige",
+    price: null, // add the price in naira
+    status: "available",
+    collection: "freedom",
+    badge: "",
+    includes: "Cropped waistcoat & Bermuda shorts",
+    fabric: null, // add the fabric name when known
+    fit: "Free size",
+    description:
+      "Fall in love with our beautiful co-ord set: a cropped, buttoned waistcoat with tailored Bermuda shorts.",
+    images: ["assets/img/shoot/bermuda.webp", "assets/img/shoot/coord-duo.webp"],
+  },
+  {
+    id: "purita",
+    name: "Purita set",
+    colour: "Black & white check",
+    price: null, // add the price in naira
+    status: "available",
+    collection: "freedom",
+    badge: "",
+    includes: "Cropped waistcoat & wide-leg trousers",
+    fabric: null, // add the fabric name when known
+    fit: "Free size",
+    description:
+      "Our co-ord set in a bold black and white check: a cropped, buttoned waistcoat with high-waisted wide-leg trousers.",
+    images: ["assets/img/shoot/purita.webp", "assets/img/shoot/coord-duo.webp"],
+  },
+  {
     id: "something-soft",
     name: "Something soft",
     colour: "Dropping soon",
@@ -90,6 +135,7 @@ root.ADA_PRODUCTS = [
 
 // Collections group pieces on the home page and in the shop filters.
 root.ADA_COLLECTIONS = [
+  { id: "freedom", name: "Freedom", tagline: "The collection: co-ords and sets", image: "assets/img/shoot/coord-duo.webp" },
   { id: "sets", name: "Sets", tagline: "Boubou and trouser sets, ready to wear", image: "assets/img/shoot/abira-set.webp" },
   { id: "boubous", name: "Boubous", tagline: "Wide, flowing and free size", image: "assets/img/shoot/wifey-gaze.webp" },
 ];

@@ -109,25 +109,30 @@ alter table discounts enable row level security;
 
 -- 2. Starting collections and pieces (edit them later in the site's /admin)
 insert into collections (id, name, tagline, image, position) values
-  ('sets', 'Sets', 'Boubou and trouser sets, ready to wear', 'assets/img/shoot/abira-set.webp', 0),
-  ('boubous', 'Boubous', 'Wide, flowing and free size', 'assets/img/shoot/wifey-gaze.webp', 1)
+  ('freedom', 'Freedom', 'The collection: co-ords and sets', 'assets/img/shoot/coord-duo.webp', 0),
+  ('sets', 'Sets', 'Boubou and trouser sets, ready to wear', 'assets/img/shoot/abira-set.webp', 1),
+  ('boubous', 'Boubous', 'Wide, flowing and free size', 'assets/img/shoot/wifey-gaze.webp', 2)
 on conflict (id) do nothing;
 
 insert into products (id, name, colour, price, status, badge, includes, fabric, fit, description, images, position, collection, fit_note) values
   ('omalicha', 'Omalicha set', 'Royal navy shimmer chiffon', 45000, 'available', 'Bestseller', 'Sold with the scarf only', 'Flowy shimmer chiffon', 'Free size', 'Our all-time bestseller, now in a flowy shimmer chiffon. A wide, free-size boubou over matching wide-leg trousers, finished with its scarf.', '["assets/img/omalicha-mannequin.webp","assets/img/omalicha-runway.webp"]'::jsonb, 0, 'sets', ''),
   ('wifey', 'Wifey boubou', 'Black', 50000, 'available', 'New', 'Sold with the co-ord set', 'Sheer dotted chiffon', 'Free size', 'A sheer, softly dotted black boubou with wide, floating sleeves. Sold with its co-ord set.', '["assets/img/shoot/wifey-seated.webp","assets/img/shoot/wifey-gaze.webp","assets/img/shoot/wifey-standing.webp"]'::jsonb, 1, 'boubous', ''),
   ('abira', 'Abira hoodie set', 'Rust & cobalt leaf print', 50000, 'available', 'Restocked', 'Abira hoodie boubou & pants set', '', 'Free size', 'For that woman who loves to show up in relaxed elegance. The Abira hoodie boubou with matching pants, available for immediate delivery.', '["assets/img/shoot/abira-front.webp","assets/img/shoot/abira-set.webp","assets/img/shoot/abira-pose.webp","assets/img/shoot/abira-turn.webp","assets/img/shoot/abira-back.webp"]'::jsonb, 2, 'sets', ''),
-  ('something-soft', 'Something soft', 'Dropping soon', null, 'soon', 'Dropping soon', 'Details coming soon', 'To be revealed', 'Free size', 'Something soft for our beautiful, stylish ladies is on the way. Message us on WhatsApp to hear the moment it drops.', '["assets/img/bags-bag.webp","assets/img/bags-glass.webp"]'::jsonb, 3, '', '')
+  ('gia', 'Gia set', 'Black & gold', null, 'available', '', 'Sheer black shirt & gold pleated trousers', '', 'Free size', 'So chic and stylish. A sheer black shirt with tonal stripes over gold pleated wide-leg trousers that catch the light.', '["assets/img/shoot/gia-chair.webp","assets/img/shoot/gold-pleats.webp","assets/img/shoot/gold-seated.webp"]'::jsonb, 3, 'freedom', ''),
+  ('bermuda', 'Bermuda set', 'Beige', null, 'available', '', 'Cropped waistcoat & Bermuda shorts', '', 'Free size', 'Fall in love with our beautiful co-ord set: a cropped, buttoned waistcoat with tailored Bermuda shorts.', '["assets/img/shoot/bermuda.webp","assets/img/shoot/coord-duo.webp"]'::jsonb, 4, 'freedom', ''),
+  ('purita', 'Purita set', 'Black & white check', null, 'available', '', 'Cropped waistcoat & wide-leg trousers', '', 'Free size', 'Our co-ord set in a bold black and white check: a cropped, buttoned waistcoat with high-waisted wide-leg trousers.', '["assets/img/shoot/purita.webp","assets/img/shoot/coord-duo.webp"]'::jsonb, 5, 'freedom', ''),
+  ('something-soft', 'Something soft', 'Dropping soon', null, 'soon', 'Dropping soon', 'Details coming soon', 'To be revealed', 'Free size', 'Something soft for our beautiful, stylish ladies is on the way. Message us on WhatsApp to hear the moment it drops.', '["assets/img/bags-bag.webp","assets/img/bags-glass.webp"]'::jsonb, 6, '', '')
 on conflict (id) do nothing;
 
 -- 3. Tell the website the database is ready
 insert into settings (key, value) values
   ('seeded', 'true'::jsonb),
   ('seeded_collections', 'true'::jsonb),
-  ('schema_version', '2'::jsonb)
+  ('seeded_freedom', 'true'::jsonb),
+  ('schema_version', '3'::jsonb)
 on conflict (key) do nothing;
 
 commit;
 
--- Check: this should list 4 pieces
+-- Check: this should list 7 pieces
 select id, name, price, status from products order by position;

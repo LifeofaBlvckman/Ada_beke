@@ -45,12 +45,13 @@ on conflict (id) do nothing;
 insert into settings (key, value) values
   ('seeded', 'true'::jsonb),
   ('seeded_collections', 'true'::jsonb),
+  ('seeded_freedom', 'true'::jsonb),
   ('schema_version', '${SCHEMA_VERSION}'::jsonb)
 on conflict (key) do nothing;
 
 commit;
 
--- Check: this should list 4 pieces
+-- Check: this should list ${ADA_PRODUCTS.length} pieces
 select id, name, price, status from products order by position;
 `;
 
