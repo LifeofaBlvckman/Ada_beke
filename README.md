@@ -7,7 +7,7 @@
 | Home | `index.html` | Laid out section by section after moyeafrica.com: the two models at the doors (one in the circle-print boubou, one in the checked boubou), a row of pieces that glides one card along every 2 seconds and loops forever, as Moye's does (arrows at the sides; it waits only while a finger is on it), the collections with their names on the photos (Freedom is left out here; it's in the shop), four shoot photos changing one at a time, the campaign film filling a dark card with words on it, and links to Instagram, Threads and WhatsApp. Each photo appears only once per page |
 | Shop | `shop.html` | All pieces with filters, a product details panel, and the bag |
 | About | `about.html` | A big photo with "About ADA BEKE" (as Moye's About page), a photo beside the cream "Our story" panel ("Where fashion meets freedom", a few lines from the "Fashion Express" post), the full "We're back" letter beside a photo, Chic / relaxed / Elegance (three photos the same size, each word and its line centred underneath), the three facts (free size, made in Nigeria, delivered worldwide) centred on a light band, and the questions (free size, delivery, paying, what comes with a piece, the next drop) |
-| Contact | `contact.html` | A WhatsApp button, a short contact form (name, city, message) that opens WhatsApp, and links to WhatsApp, Instagram and Threads |
+| Contact | `contact.html` | A WhatsApp button, a short contact form (name, city, message) with a plain **Send** button (for now it still opens WhatsApp with the message ready, until it's decided whether messages go to the admin or to email), and links to WhatsApp, Instagram and Threads |
 | Your order | `order.html` | Where Paystack sends customers after paying: "Thank you" with their order, or "Payment not completed" |
 | Admin | `admin/` | The dashboard: sales, orders, pieces, delivery fees (password protected, hidden from search engines) |
 
@@ -186,4 +186,5 @@ The site runs on Vercel (https://adabeke.vercel.app), which deploys every push t
 - Names, prices and details for the circle-print boubou and the checked boubou (their photos are ready, see "Photos from the shoot")
 - The original, full-quality photos of the royal blue set and the ash halter dress (the copies we had were too soft for the slideshow), and the full-quality export of the campaign film (the copy we have is 464 pixels wide)
 - Photos for the other pieces on Instagram (silver boubou, ivory set, gingham set, tee & gingham), with names and prices
+- Where the Contact form's messages should go: an inbox in the admin, or Ada's email
 - The size chart values, if you want them on the Contact page instead of linking to the Instagram highlight

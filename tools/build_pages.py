@@ -637,8 +637,7 @@ contact = head(
             <label for="c-msg">Message</label>
             <textarea id="c-msg" name="message" rows="4" placeholder="Your height and usual size help us advise on fit."></textarea>
           </div>
-          <div><button class="pill pill--dark" type="submit"><span class="pill__text">Send on WhatsApp</span><span class="pill__icon">{ICON["wa"]}</span></button></div>
-          <p class="small">Opens WhatsApp with your message ready to send. Nothing is sent until you press send there.</p>
+          <div><button class="pill pill--dark" type="submit"><span class="pill__text">Send</span><span class="pill__icon">{ICON["arrow"]}</span></button></div>
         </form>
       </div>
       <div style="display:grid;gap:40px;align-content:start">
