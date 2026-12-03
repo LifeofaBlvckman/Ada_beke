@@ -577,6 +577,7 @@ ul, ol { padding: 0; list-style: none; }
    a little taller than its box, so a finger could push it up and down */
 .js .rail [data-reveal] { transform: none; }
 .rail::-webkit-scrollbar { display: none; }
+.rail.is-gliding { scroll-snap-type: none; } /* the row glides on its own (main.js) */
 .rail:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
 .rail__track { display: flex; gap: 6px; }
 .rail__item { flex: none; width: calc((100% - 6px) / 2); scroll-snap-align: start; }

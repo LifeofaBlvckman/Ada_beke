@@ -1224,16 +1224,17 @@
     schedule();
   })();
 
-  /* The row of pieces slides one card along every few seconds and loops forever,
-     on phones and laptops. When it reaches the copy of the cards it jumps back to
-     the same picture among the real ones, so the jump can't be seen. It waits while
-     a finger or the mouse is on it, while it has keyboard focus, while it is off
-     screen or a piece is open, and stays still for people who ask for less motion.
-     The arrows move one card either way, also in a loop. */
+  /* The row of pieces works like Moye's: every 2 seconds it glides one card
+     along (half a second, eased) and loops forever, on phones and laptops, with
+     the mouse over it or not. When it reaches the copy of the cards it jumps
+     back to the same picture among the real ones, so the jump can't be seen.
+     It only waits while a finger is on it, while it has keyboard focus or a
+     piece is open, and stays still for people who ask for less motion.
+     The arrows glide one card either way, also in a loop. */
   $$("[data-rail]").forEach(function (rail) {
     var wrap = rail.parentElement;
-    var EVERY = 3500;
-    var timer = null, settle = null, hovered = false, touching = false, focused = false, onScreen = false;
+    var WAIT = 2000, GLIDE = 500;
+    var timer = null, settle = null, anim = null, touching = false, keyFocus = false;
     function step() {
       var it = $(".rail__item", rail);
       return it ? it.getBoundingClientRect().width + 6 : rail.clientWidth;
@@ -1249,53 +1250,68 @@
     }
     function wrapAround() {
       var lw = loopWidth();
-      if (lw && !touching && rail.scrollLeft >= lw - 2) rail.scrollLeft -= lw;
+      if (lw && !touching && !anim && rail.scrollLeft >= lw - 2) rail.scrollLeft -= lw;
+    }
+    function stopGlide() {
+      if (anim) cancelAnimationFrame(anim);
+      anim = null;
+      rail.classList.remove("is-gliding");
+    }
+    function glideTo(x) {
+      stopGlide();
+      var from = rail.scrollLeft, d = x - from, t0 = null;
+      if (reduceMotion || Math.abs(d) < 1) { rail.scrollLeft = x; return; }
+      rail.classList.add("is-gliding"); // no snapping while it moves
+      anim = requestAnimationFrame(function frame(t) {
+        if (t0 === null) t0 = t;
+        var k = Math.min(1, (t - t0) / GLIDE);
+        rail.scrollLeft = from + d * (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
+        if (k < 1) anim = requestAnimationFrame(frame);
+        else { stopGlide(); wrapAround(); }
+      });
     }
     function go(dir) {
-      var lw = loopWidth();
-      var how = reduceMotion ? "auto" : "smooth";
+      var s = step(), lw = loopWidth();
       if (lw) {
+        stopGlide();
         wrapAround();
-        if (dir < 0 && rail.scrollLeft < 4) rail.scrollLeft += lw;
-        rail.scrollTo({ left: rail.scrollLeft + dir * step(), behavior: how });
+        if (dir < 0 && rail.scrollLeft < s / 2) rail.scrollLeft += lw;
+        glideTo((Math.round(rail.scrollLeft / s) + dir) * s);
         return;
       }
       var max = rail.scrollWidth - rail.clientWidth;
-      var to = rail.scrollLeft + dir * step();
+      var to = (Math.round(rail.scrollLeft / s) + dir) * s;
       if (dir > 0 && rail.scrollLeft >= max - 4) to = 0;
       else if (dir < 0 && rail.scrollLeft <= 4) to = max;
-      rail.scrollTo({ left: to, behavior: how });
+      glideTo(Math.max(0, Math.min(max, to)));
     }
-    function schedule(wait) {
+    function schedule() {
       clearTimeout(timer);
       if (reduceMotion) return;
       timer = setTimeout(function () {
-        if (!hovered && !touching && !focused && onScreen && !doc.hidden && !$("dialog[open]") && loopWidth()) go(1);
+        if (!touching && !keyFocus && !doc.hidden && !$("dialog[open]") && loopWidth()) go(1);
         schedule();
-      }, wait || EVERY);
+      }, WAIT + GLIDE);
     }
     $$("[data-rail-prev]", wrap).forEach(function (b) { b.addEventListener("click", function () { go(-1); schedule(); }); });
     $$("[data-rail-next]", wrap).forEach(function (b) { b.addEventListener("click", function () { go(1); schedule(); }); });
-    rail.addEventListener("scroll", function () {
+    rail.addEventListener("scroll", function () { // after a swipe, back among the real cards
+      if (anim) return;
       clearTimeout(settle);
       settle = setTimeout(wrapAround, 150);
     }, { passive: true });
-    wrap.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hovered = true; });
-    wrap.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") { hovered = false; schedule(); } });
-    rail.addEventListener("touchstart", function () { touching = true; }, { passive: true });
+    rail.addEventListener("touchstart", function () { touching = true; stopGlide(); }, { passive: true });
     function untouch() {
       touching = false;
       clearTimeout(settle);
       settle = setTimeout(wrapAround, 150);
-      schedule(EVERY + 2000); // a little longer after a swipe
+      schedule();
     }
     rail.addEventListener("touchend", untouch, { passive: true });
     rail.addEventListener("touchcancel", untouch, { passive: true });
-    wrap.addEventListener("focusin", function () { focused = true; });
-    wrap.addEventListener("focusout", function () { focused = false; schedule(); });
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; }, { threshold: 0.3 }).observe(rail);
-    } else onScreen = true;
+    // waits while someone tabs through the pieces with the keyboard (not after a click)
+    wrap.addEventListener("keyup", function (e) { if (e.key === "Tab") keyFocus = true; });
+    wrap.addEventListener("focusout", function (e) { if (!wrap.contains(e.relatedTarget)) keyFocus = false; });
     doc.addEventListener("ada:products", update);
     window.addEventListener("resize", update);
     update();
