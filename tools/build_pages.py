@@ -611,8 +611,7 @@ contact = head(
 <main id="main">
 {band("Contact us", "contact-title")}  <section class="intro">
     <div class="wrap intro__inner">
-      <p class="hero__desc">Orders, questions about fit, or help choosing a piece: send us a message on WhatsApp and we&rsquo;ll take it from there.</p>
-      {pill("Message us on WhatsApp", WA, "", "wa", ' target="_blank" rel="noopener"')}
+      <p class="hero__desc">Orders, questions about fit, or help choosing a piece: write to us below and we&rsquo;ll take it from there.</p>
     </div>
   </section>
 
