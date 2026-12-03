@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | Home | `index.html` | Laid out section by section after moyeafrica.com: the seated photo in gold trousers, a sideways row of pieces with arrows, the two collections with their names on the photos, four shoot photos changing one at a time, the campaign film filling a dark card with words on it, and links to Instagram, Threads and WhatsApp. Each photo appears only once per page |
 | Shop | `shop.html` | All pieces with filters, a product details panel, and the bag |
-| About | `about.html` | A big photo with "About ADA BEKE" (as Moye's About page), a photo beside the cream "Our story" panel, a quote from Ada, the full "We're back" letter beside a photo, Chic / relaxed / Elegance, and the questions (free size, delivery, paying, what comes with a piece, the next drop) |
+| About | `about.html` | A big photo with "About ADA BEKE" (as Moye's About page), a photo beside the cream "Our story" panel ("Where fashion meets freedom", a few lines from the "Fashion Express" post), the full "We're back" letter beside a photo, Chic / relaxed / Elegance, and the questions (free size, delivery, paying, what comes with a piece, the next drop) |
 | Contact | `contact.html` | A WhatsApp button, a short contact form (name, city, message) that opens WhatsApp, and links to WhatsApp, Instagram and Threads |
 | Your order | `order.html` | Where Paystack sends customers after paying: "Thank you" with their order, or "Payment not completed" |
 | Admin | `admin/` | The dashboard: sales, orders, pieces, delivery fees (password protected, hidden from search engines) |

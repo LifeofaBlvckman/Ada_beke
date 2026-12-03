@@ -887,10 +887,6 @@ ul, ol { padding: 0; list-style: none; }
   .split--flip .split__media { order: 2; }
   .split__media { aspect-ratio: auto; min-height: 640px; }
 }
-.quote-band { display: grid; justify-items: center; gap: 22px; padding: clamp(56px, 7vw, 104px) var(--gutter); background: var(--ink); color: var(--white); text-align: center; }
-.quote-band blockquote { max-width: 26ch; font-size: clamp(22px, 2.6vw, 34px); font-weight: 300; line-height: 1.35; }
-.quote-band .kicker { color: var(--aqua); }
-.quote-band .kicker::after { display: none; }
 .about-cta__inner { display: grid; justify-items: center; gap: 22px; }
 .letter__cols { display: grid; gap: 16px; font-size: 15px; line-height: 1.75; color: var(--ink-soft); max-width: 60ch; }
 .letter__cols strong { color: var(--ink); font-weight: 600; }

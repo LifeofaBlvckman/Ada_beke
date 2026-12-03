@@ -68,8 +68,7 @@ def toggle():
             f'{ICON["pause"]}{ICON["play"]}</button>')
 
 
-ANNOUNCE = ["Free size", "Made in Nigeria", "Worldwide delivery via DHL", "Order on WhatsApp",
-            "New: the Abira hoodie set"]
+ANNOUNCE = ["Free size", "Made in Nigeria", "Worldwide delivery via DHL", "New: the Abira hoodie set"]
 
 
 def band(title, id_, attrs=""):
@@ -519,15 +518,11 @@ about = head(
     <div class="split__media">{shoot_img("check-vine", "Model in a navy, red and orange checked boubou among hanging plants", "(min-width: 900px) 50vw, 100vw")}</div>
     <div class="split__text" data-reveal>
       <p class="kicker">Our story</p>
-      <h2 class="split__title" id="who-title">The story</h2>
-      <p>ADA BEKE is a feel good fashion brand, built on free size culture. Getting dressed should feel easy: generous shapes, soft fabrics and pieces that flatter without fuss.</p>
-      <p>Chic, relaxed, elegance. Fashion pieces focused on free size culture, made in Nigeria and delivered worldwide.</p>
+      <h2 class="split__title" id="who-title">Where fashion meets freedom</h2>
+      <p>At ADA BEKE we truly believe every woman should be able to express their authentic selves through the clothes they wear.</p>
+      <p>In a world where fashion often follows rigid rules, ADA BEKE dares to do things differently. With a commitment to free-size fashion, ADA BEKE designs ready-to-wear pieces that drape every body beautifully. Here, style isn&rsquo;t sized &mdash; it&rsquo;s celebrated.</p>
+      <p>Every woman deserves to feel seen, celebrated, and stylish &mdash; just as she is. Step into ADA BEKE.</p>
     </div>
-  </section>
-
-  <section class="quote-band" aria-label="A word from Ada Beke">
-    <blockquote>&ldquo;Through it all, God has been faithful.&rdquo;</blockquote>
-    <p class="kicker">Ada Beke</p>
   </section>
 
   <section class="split split--flip" id="letter" aria-labelledby="letter-title">
